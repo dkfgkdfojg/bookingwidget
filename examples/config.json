@@ -1,0 +1,33 @@
+{
+  "id": "studio",
+  "business": {
+    "name": "Студия «Тон»",
+    "headline": "Запись в студию",
+    "description": "Оставьте заявку — вернёмся с подтверждением."
+  },
+  "theme": {
+    "accent": "#1f5c4a",
+    "accentText": "#ffffff"
+  },
+  "services": [
+    { "id": "consult", "name": "Консультация", "duration": "30 мин", "price": "бесплатно" },
+    { "id": "session", "name": "Сессия", "duration": "90 мин", "price": "4 000 ₽" }
+  ],
+  "schedule": {
+    "days": 10,
+    "slotStart": "11:00",
+    "slotEnd": "17:00",
+    "slotStep": 60,
+    "closedWeekdays": [0, 6]
+  },
+  "channels": {
+    "telegram": { "enabled": true, "username": "ton_studio" },
+    "mailto": { "enabled": true, "email": "studio@ton.example" }
+  },
+  "defaultChannel": "telegram",
+  "consent": {
+    "required": false,
+    "text": "Согласен на обработку персональных данных",
+    "url": "/privacy"
+  }
+}

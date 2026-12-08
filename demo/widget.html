@@ -1,0 +1,167 @@
+<section class="bw" data-bw data-bw-id="bw" aria-labelledby="bw-title">
+  <div class="bw__head">
+    <p class="bw__eyebrow">Онлайн-запись</p>
+    <h2 class="bw__title" id="bw-title">Записаться в «Тихий свет»</h2>
+    <p class="bw__lead">Выберите услугу и удобное время. Подтвердим запись в течение 15 минут.</p>
+  </div>
+  <form class="bw__form" id="bw-form" novalidate>
+    <div class="bw__grid">
+      <div class="bw__field bw__field--full">
+        <label class="bw__label" for="bw-service">Услуга</label>
+        <select class="bw__control" id="bw-service" name="service" required aria-describedby="bw-error-service">
+          <option value="">Выберите услугу</option>
+          <option value="haircut">Стрижка · 2 500 ₽ · 60 мин</option><option value="color">Окрашивание · от 6 000 ₽ · 2 ч</option><option value="styling">Укладка · 1 800 ₽ · 45 мин</option><option value="care">Уход и восстановление · 2 200 ₽ · 40 мин</option>
+        </select>
+        <p class="bw__error" id="bw-error-service" data-bw-error-for="service" hidden></p>
+      </div>
+      <div class="bw__field">
+        <label class="bw__label" for="bw-date">Дата</label>
+        <input class="bw__control" id="bw-date" name="date" type="date" required aria-describedby="bw-date-hint bw-error-date" autocomplete="off">
+        <p class="bw__hint" id="bw-date-hint">Можно выбрать дату в ближайшие 21 дней.</p>
+        <p class="bw__error" id="bw-error-date" data-bw-error-for="date" hidden></p>
+      </div>
+      <div class="bw__field">
+        <label class="bw__label" for="bw-time">Время</label>
+        <select class="bw__control" id="bw-time" name="time" required aria-describedby="bw-error-time">
+          <option value="">Выберите время</option>
+          <option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option>
+        </select>
+        <p class="bw__error" id="bw-error-time" data-bw-error-for="time" hidden></p>
+      </div>
+      <div class="bw__field">
+        <label class="bw__label" for="bw-name">Имя</label>
+        <input class="bw__control" id="bw-name" name="name" type="text" required autocomplete="name" aria-describedby="bw-error-name" maxlength="80" placeholder="Как к вам обращаться">
+        <p class="bw__error" id="bw-error-name" data-bw-error-for="name" hidden></p>
+      </div>
+      <div class="bw__field">
+        <label class="bw__label" for="bw-phone">Телефон</label>
+        <input class="bw__control" id="bw-phone" name="phone" type="tel" required autocomplete="tel" aria-describedby="bw-error-phone" inputmode="tel" maxlength="40" placeholder="+7 999 000-00-00">
+        <p class="bw__error" id="bw-error-phone" data-bw-error-for="phone" hidden></p>
+      </div>
+      <div class="bw__field bw__field--full">
+        <label class="bw__label" for="bw-comment">Комментарий <span class="bw__optional">необязательно</span></label>
+        <textarea class="bw__control bw__control--area" id="bw-comment" name="comment" rows="3" maxlength="500" aria-describedby="bw-error-comment" placeholder="Пожелания, аллергии, удобный способ связи"></textarea>
+        <p class="bw__error" id="bw-error-comment" data-bw-error-for="comment" hidden></p>
+      </div>
+    </div>
+    <fieldset class="bw__channels" aria-describedby="bw-error-channel">
+      <legend class="bw__legend">Куда отправить заявку</legend>
+      <div class="bw__channel-list">
+        <label class="bw__channel" for="bw-channel-telegram"><input class="bw__channel-input" type="radio" id="bw-channel-telegram" name="channel" value="telegram" checked required><span class="bw__channel-label">Telegram</span></label><label class="bw__channel" for="bw-channel-whatsapp"><input class="bw__channel-input" type="radio" id="bw-channel-whatsapp" name="channel" value="whatsapp" required><span class="bw__channel-label">WhatsApp</span></label><label class="bw__channel" for="bw-channel-mailto"><input class="bw__channel-input" type="radio" id="bw-channel-mailto" name="channel" value="mailto" required><span class="bw__channel-label">Почта</span></label><label class="bw__channel" for="bw-channel-endpoint"><input class="bw__channel-input" type="radio" id="bw-channel-endpoint" name="channel" value="endpoint" required><span class="bw__channel-label">Форма на сайте</span></label>
+      </div>
+      <p class="bw__error" id="bw-error-channel" data-bw-error-for="channel" hidden></p>
+    </fieldset>
+    <div class="bw__hp" aria-hidden="true">
+      <label for="bw-company">Компания</label>
+      <input id="bw-company" name="company" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="bw__consent"><input class="bw__check" type="checkbox" id="bw-consent" name="consent" value="yes" required aria-describedby="bw-error-consent"><label class="bw__consent-label" for="bw-consent"><a href="https://tihoisvet.example/privacy" target="_blank" rel="noopener noreferrer">Согласен на обработку персональных данных</a></label><p class="bw__error" id="bw-error-consent" data-bw-error-for="consent" hidden></p></div>
+    <button class="bw__submit" type="submit">Отправить заявку</button>
+    <p class="bw__status" data-bw-status role="status" aria-live="polite"></p>
+    <noscript><p class="bw__noscript">Для отправки заявки включите JavaScript.</p></noscript>
+  </form>
+<script type="application/json" class="bw__config">{
+  "id": "bw",
+  "business": {
+    "name": "Салон «Тихий свет»",
+    "headline": "Записаться в «Тихий свет»",
+    "description": "Выберите услугу и удобное время. Подтвердим запись в течение 15 минут.",
+    "address": "Москва, ул. Примерная, 12",
+    "phone": "+7 (999) 000-00-00"
+  },
+  "services": [
+    {
+      "id": "haircut",
+      "name": "Стрижка",
+      "duration": "60 мин",
+      "price": "2 500 ₽"
+    },
+    {
+      "id": "color",
+      "name": "Окрашивание",
+      "duration": "2 ч",
+      "price": "от 6 000 ₽"
+    },
+    {
+      "id": "styling",
+      "name": "Укладка",
+      "duration": "45 мин",
+      "price": "1 800 ₽"
+    },
+    {
+      "id": "care",
+      "name": "Уход и восстановление",
+      "duration": "40 мин",
+      "price": "2 200 ₽"
+    }
+  ],
+  "schedule": {
+    "days": 21,
+    "slotStart": "10:00",
+    "slotEnd": "19:00",
+    "slotStep": 30,
+    "closedWeekdays": [
+      0
+    ],
+    "slots": [
+      "10:00",
+      "10:30",
+      "11:00",
+      "11:30",
+      "12:00",
+      "12:30",
+      "13:00",
+      "13:30",
+      "14:00",
+      "14:30",
+      "15:00",
+      "15:30",
+      "16:00",
+      "16:30",
+      "17:00",
+      "17:30",
+      "18:00",
+      "18:30"
+    ]
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "username": "tihoisvet",
+      "label": "Telegram"
+    },
+    "whatsapp": {
+      "enabled": true,
+      "phone": "+7 999 000-00-00",
+      "number": "79990000000",
+      "label": "WhatsApp"
+    },
+    "mailto": {
+      "enabled": true,
+      "email": "hello@tihoisvet.example",
+      "label": "Почта"
+    },
+    "endpoint": {
+      "enabled": true,
+      "url": "https://leads.example.com/api/booking",
+      "label": "Форма на сайте"
+    }
+  },
+  "channelOrder": [
+    "telegram",
+    "whatsapp",
+    "mailto",
+    "endpoint"
+  ],
+  "defaultChannel": "telegram",
+  "consent": {
+    "required": true,
+    "text": "Согласен на обработку персональных данных",
+    "url": "https://tihoisvet.example/privacy"
+  },
+  "theme": {
+    "accent": "#8a3f2a",
+    "accentText": "#ffffff"
+  }
+}</script>
+</section>

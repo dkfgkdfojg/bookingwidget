@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BookingWidget — встраиваемая форма записи для статического сайта. Один config.json, три файла, без backend.">
+  <title>BookingWidget — запись без backend</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #251e19;
+      --muted: #6c6056;
+      --paper: #f6f0e6;
+      --card: #fffdf8;
+      --line: #dbcfbf;
+      --accent: #8a3f2a;
+      --accent-soft: #f0ddd4;
+      --green: #245c48;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 8px;
+      z-index: 10;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 10px;
+      font-family: Georgia, serif;
+      font-size: 19px;
+    }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .hero { padding: clamp(48px, 9vw, 96px) 0 40px; }
+    .hero-grid { display: grid; gap: 36px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; } }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(36px, 7vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -.025em;
+      max-width: 14ch;
+    }
+    .lede { margin: 20px 0 0; max-width: 52ch; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .button:hover { filter: brightness(1.08); }
+    .button--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .preview {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 30px 70px -46px rgba(55, 40, 28, .7);
+      transform: rotate(.6deg);
+    }
+    .preview::before {
+      content: "preview";
+      position: absolute;
+      right: 18px;
+      top: -10px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .preview h2 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 27px; }
+    .preview p { margin: 7px 0 18px; color: var(--muted); font-size: 14px; }
+    .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mock-field { display: flex; flex-direction: column; gap: 5px; }
+    .mock-field--full { grid-column: 1 / -1; }
+    .mock-field span { font-size: 12px; font-weight: 600; }
+    .mock-input {
+      min-height: 41px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      padding: 10px 11px;
+      color: #8c7f72;
+      font-size: 13px;
+    }
+    .mock-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+    .mock-chip { border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font-size: 12px; background: #fff; }
+    .mock-chip--on { border-color: var(--accent); background: var(--accent-soft); }
+    .mock-button { margin-top: 16px; width: 100%; min-height: 43px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; }
+    .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 44px; }
+    .strip div { background: var(--card); padding: 16px 18px; }
+    .strip strong { display: block; font-family: Georgia, serif; font-size: 24px; font-weight: 500; }
+    .strip span { color: var(--muted); font-size: 13px; }
+    section { padding: clamp(44px, 8vw, 80px) 0; }
+    .section-head { max-width: 60ch; margin-bottom: 28px; }
+    h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(28px, 4vw, 42px); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+    .section-head p { margin: 12px 0 0; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card code { font-size: 13px; background: var(--paper); padding: 1px 5px; border-radius: 5px; }
+    .channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .channel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .channel b { display: block; margin-bottom: 4px; }
+    .channel span { color: var(--muted); font-size: 13px; }
+    .code-block {
+      background: #211b17;
+      color: #f6ede2;
+      border-radius: 16px;
+      padding: 22px;
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .code-block .comment { color: #a99a8b; }
+    .code-block .accent { color: #e7a78d; }
+    .split { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 880px) { .split { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; } }
+    ul.clean { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    ul.clean li { position: relative; padding-left: 22px; color: var(--muted); }
+    ul.clean li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .note { border-left: 3px solid var(--accent); background: var(--card); padding: 16px 18px; border-radius: 0 12px 12px 0; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .preview { transform: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><span class="mark">B</span>BookingWidget</a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#how">Как работает</a>
+        <a href="#channels">Каналы</a>
+        <a href="#start">Запуск</a>
+        <a href="../demo/index.html">Демо</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Форма записи · static-first</p>
+          <h1>Заявка на запись без backend</h1>
+          <p class="lede">Один <code>config.json</code> превращается в три файла: разметку, стили и клиентскую логику. Пользователь выбирает услугу и время, а заявка уходит в Telegram, WhatsApp, почту или на ваш endpoint.</p>
+          <div class="cta">
+            <a class="button" href="../demo/index.html">Открыть демо</a>
+            <a class="button button--ghost" href="../README.md">Читать README</a>
+          </div>
+        </div>
+        <div class="preview" aria-hidden="true">
+          <h2>Записаться в «Тихий свет»</h2>
+          <p>Выберите услугу и удобное время.</p>
+          <div class="mock-grid">
+            <div class="mock-field mock-field--full"><span>Услуга</span><div class="mock-input">Стрижка · 2 500 ₽</div></div>
+            <div class="mock-field"><span>Дата</span><div class="mock-input">05.12.2026</div></div>
+            <div class="mock-field"><span>Время</span><div class="mock-input">14:30</div></div>
+            <div class="mock-field"><span>Имя</span><div class="mock-input">Анна</div></div>
+            <div class="mock-field"><span>Телефон</span><div class="mock-input">+7 999 …</div></div>
+          </div>
+          <div class="mock-chips">
+            <span class="mock-chip mock-chip--on">Telegram</span>
+            <span class="mock-chip">WhatsApp</span>
+            <span class="mock-chip">Почта</span>
+            <span class="mock-chip">Endpoint</span>
+          </div>
+          <div class="mock-button">Отправить заявку</div>
+        </div>
+      </div>
+      <div class="strip" aria-label="Коротко о проекте">
+        <div><strong>0</strong><span>npm-зависимостей</span></div>
+        <div><strong>3</strong><span>файла на выходе</span></div>
+        <div><strong>4</strong><span>канала отправки</span></div>
+        <div><strong>1</strong><span>JSON-конфиг</span></div>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Статика, которая работает</h2>
+          <p>Сборка не требует сервера. Вся логика — в браузере, данные не остаются на странице.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Генератор</h3>
+            <p>Node.js читает конфиг, проверяет услуги, слоты и каналы, экранирует значения и пишет <code>widget.html</code>, <code>widget.css</code>, <code>widget.js</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Валидация</h3>
+            <p>Обязательные поля, телефон, горизонт дат, закрытые дни, допустимое время и согласие. Ошибки видны у полей и в <code>aria-live</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Honeypot</h3>
+            <p>Скрытое поле ловит простых ботов. Заполненная ловушка показывает успех, но ничего не отправляет.</p>
+          </article>
+          <article class="card">
+            <h3>Без слежки</h3>
+            <p>Никаких cookies, localStorage, аналитики и внешних скриптов. Только выбранный пользователем канал.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Четыре способа доставить заявку</h2>
+          <p>Включайте нужные каналы в конфиге. Выключенные не попадают в разметку.</p>
+        </div>
+        <div class="channels">
+          <div class="channel"><b>Telegram</b><span>Deep link с готовым текстом. Человек нажимает «Отправить».</span></div>
+          <div class="channel"><b>WhatsApp</b><span><code>wa.me</code> с номером и текстом заявки.</span></div>
+          <div class="channel"><b>Почта</b><span><code>mailto:</code> с темой и телом письма.</span></div>
+          <div class="channel"><b>Endpoint</b><span>POST JSON на ваш URL: Leadbot, CRM или собственный обработчик.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap split">
+        <div class="section-head">
+          <h2>Запуск за минуту</h2>
+          <p>Нужен только Node.js 26. Пакеты не устанавливаются.</p>
+          <div class="note">Endpoint — внешний сервис. Ему нужны HTTPS и CORS с домена сайта. Backend в проект не входит.</div>
+        </div>
+        <pre class="code-block"><code><span class="comment"># тесты и сборка демо</span>
+npm test
+npm run build
+
+<span class="comment"># свой конфиг и папка</span>
+node src/build.js config.json demo
+
+<span class="comment"># вставить на сайт</span>
+&lt;link rel="stylesheet" href="/widget.css"&gt;
+&lt;!-- разметка из widget.html --&gt;
+&lt;script src="/widget.js" defer&gt;&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <div>
+          <h2>Что внутри</h2>
+          <p class="lede">Минимум абстракций и никакой магии сборки.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Доступность</h3>
+            <ul class="clean">
+              <li>Подписи у всех полей и <code>fieldset</code> для каналов.</li>
+              <li>Фокус на первом неверном поле.</li>
+              <li>Состояния озвучиваются через <code>aria-live</code>.</li>
+              <li>Адаптив от 360 px и reduced motion.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Границы</h3>
+            <ul class="clean">
+              <li>Нет реальной занятости и часовых поясов.</li>
+              <li>Клиентская проверка обходится.</li>
+              <li>Публичному endpoint нужен свой антиспам.</li>
+              <li>Нет оплаты, SMS и подтверждения брони.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>BookingWidget · MIT · Node.js stdlib</span>
+      <span><a href="../SECURITY.md">Безопасность</a> · <a href="../config.json">Пример конфига</a></span>
+    </div>
+  </footer>
+</body>
+</html>

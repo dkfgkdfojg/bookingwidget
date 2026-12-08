@@ -1,0 +1,75 @@
+{
+  "id": "bw",
+  "business": {
+    "name": "Салон «Тихий свет»",
+    "headline": "Записаться в «Тихий свет»",
+    "description": "Выберите услугу и удобное время. Подтвердим запись в течение 15 минут.",
+    "address": "Москва, ул. Примерная, 12",
+    "phone": "+7 (999) 000-00-00"
+  },
+  "theme": {
+    "accent": "#8a3f2a",
+    "accentText": "#ffffff"
+  },
+  "services": [
+    {
+      "id": "haircut",
+      "name": "Стрижка",
+      "duration": "60 мин",
+      "price": "2 500 ₽"
+    },
+    {
+      "id": "color",
+      "name": "Окрашивание",
+      "duration": "2 ч",
+      "price": "от 6 000 ₽"
+    },
+    {
+      "id": "styling",
+      "name": "Укладка",
+      "duration": "45 мин",
+      "price": "1 800 ₽"
+    },
+    {
+      "id": "care",
+      "name": "Уход и восстановление",
+      "duration": "40 мин",
+      "price": "2 200 ₽"
+    }
+  ],
+  "schedule": {
+    "days": 21,
+    "slotStart": "10:00",
+    "slotEnd": "19:00",
+    "slotStep": 30,
+    "closedWeekdays": [0]
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "username": "tihoisvet",
+      "label": "Telegram"
+    },
+    "whatsapp": {
+      "enabled": true,
+      "phone": "+7 999 000-00-00",
+      "label": "WhatsApp"
+    },
+    "mailto": {
+      "enabled": true,
+      "email": "hello@tihoisvet.example",
+      "label": "Почта"
+    },
+    "endpoint": {
+      "enabled": true,
+      "url": "https://leads.example.com/api/booking",
+      "label": "Форма на сайте"
+    }
+  },
+  "defaultChannel": "telegram",
+  "consent": {
+    "required": true,
+    "text": "Согласен на обработку персональных данных",
+    "url": "https://tihoisvet.example/privacy"
+  }
+}
